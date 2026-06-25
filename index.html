@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ur-PK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizwan Pakwan — Sheermal House &amp; Bar-B-Q Restaurant, Malir Cantt Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1C1714;
+    --charcoal-2:#241D19;
+    --brick:#A8351F;
+    --brick-dark:#7E2717;
+    --turmeric:#E0A52C;
+    --turmeric-light:#F2C763;
+    --cream:#F3E8D2;
+    --cream-2:#E9D8B4;
+    --ash:#79695B;
+    --chutney:#5B7444;
+    --ink:#221A16;
+
+    --display: 'Anton', sans-serif;
+    --body: 'Work Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'Space Mono', 'Courier New', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  section{position:relative;}
+
+  /* ---------- shutter stripe divider (dhaba shutter motif) ---------- */
+  .shutter{
+    height:10px;
+    width:100%;
+    background:repeating-linear-gradient(115deg,
+      var(--brick) 0 22px,
+      var(--turmeric) 22px 44px);
+  }
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 5%;
+    background:rgba(28,23,20,0);
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  .topbar.scrolled{
+    background:rgba(28,23,20,.96);
+    padding:10px 5%;
+    box-shadow:0 4px 18px rgba(0,0,0,.25);
+  }
+  .brand{
+    font-family:var(--display);
+    color:var(--cream);
+    font-size:1.15rem;
+    letter-spacing:.5px;
+  }
+  .brand span{color:var(--turmeric);}
+  nav.links{display:flex; gap:28px;}
+  nav.links a{
+    color:var(--cream-2);
+    font-size:.85rem;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    font-weight:600;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:'';
+    position:absolute; left:0; bottom:0; height:2px; width:0;
+    background:var(--turmeric);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .topbar .call-now{
+    display:flex; align-items:center; gap:8px;
+    background:var(--brick);
+    color:var(--cream);
+    padding:8px 16px;
+    border-radius:2px;
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:.4px;
+  }
+  .hamburger{
+    display:none;
+    flex-direction:column; gap:5px;
+    background:none; border:none; cursor:pointer;
+  }
+  .hamburger span{width:24px; height:2px; background:var(--cream);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    background:radial-gradient(ellipse at 50% 0%, #2a221d 0%, var(--charcoal) 60%);
+    color:var(--cream);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:140px 6% 60px;
+    overflow:hidden;
+  }
+
+  /* tandoor smoke */
+  .smoke{position:absolute; inset:0; pointer-events:none; z-index:1;}
+  .smoke span{
+    position:absolute;
+    bottom:-10%;
+    width:160px; height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(224,165,44,.20) 0%, rgba(224,165,44,0) 70%);
+    filter:blur(6px);
+    mix-blend-mode:screen;
+    animation:rise 11s linear infinite;
+  }
+  .smoke span:nth-child(1){left:18%; animation-delay:0s; width:140px;}
+  .smoke span:nth-child(2){left:38%; animation-delay:-3s; width:200px; background:radial-gradient(circle, rgba(168,53,31,.22) 0%, rgba(168,53,31,0) 70%);}
+  .smoke span:nth-child(3){left:58%; animation-delay:-6s; width:170px;}
+  .smoke span:nth-child(4){left:75%; animation-delay:-2s; width:220px; background:radial-gradient(circle, rgba(168,53,31,.18) 0%, rgba(168,53,31,0) 70%);}
+  .smoke span:nth-child(5){left:48%; animation-delay:-8s; width:120px;}
+  @keyframes rise{
+    0%{transform:translateY(0) scale(1); opacity:0;}
+    15%{opacity:.9;}
+    100%{transform:translateY(-115vh) scale(1.6); opacity:0;}
+  }
+
+  .hero-inner{position:relative; z-index:2; max-width:780px;}
+  .eyebrow{
+    font-family:var(--mono);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:.75rem;
+    color:var(--turmeric-light);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(3.4rem, 12vw, 7.5rem);
+    line-height:.95;
+    letter-spacing:1px;
+  }
+  .hero h1 .accent{color:var(--turmeric); display:block;}
+  .tagline{
+    font-size:clamp(1rem,2.5vw,1.25rem);
+    color:var(--cream-2);
+    margin-top:14px;
+    font-weight:500;
+  }
+  .hero-desc{
+    margin-top:22px;
+    color:var(--ash);
+    color:#C9B8A0;
+    font-size:.98rem;
+    line-height:1.7;
+  }
+  .badge-row{
+    margin-top:34px;
+    display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:center;
+  }
+  .rating-badge{
+    font-family:var(--mono);
+    background:rgba(243,232,210,.08);
+    border:1px solid rgba(224,165,44,.4);
+    padding:10px 18px;
+    border-radius:3px;
+    font-size:.85rem;
+  }
+  .rating-badge strong{color:var(--turmeric); font-size:1.1rem;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+  .btn{
+    display:inline-block;
+    padding:13px 26px;
+    border-radius:2px;
+    font-weight:700;
+    font-size:.85rem;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-brick{background:var(--brick); color:var(--cream);}
+  .btn-brick:hover{background:var(--brick-dark);}
+  .btn-outline{border:1.5px solid var(--turmeric); color:var(--turmeric-light);}
+  .btn-outline:hover{background:rgba(224,165,44,.12);}
+
+  /* order-ticket ticker */
+  .ticker{
+    position:relative; z-index:2;
+    margin-top:60px;
+    width:100%;
+    border-top:1px solid rgba(243,232,210,.15);
+    border-bottom:1px solid rgba(243,232,210,.15);
+    padding:12px 0;
+    overflow:hidden;
+  }
+  .ticker-track{
+    font-family:var(--mono);
+    font-size:.8rem;
+    letter-spacing:1px;
+    color:var(--turmeric-light);
+    white-space:nowrap;
+    display:inline-block;
+    animation:scrollLeft 26s linear infinite;
+  }
+  @keyframes scrollLeft{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ---------- about ---------- */
+  .about{
+    background:var(--cream);
+    padding:90px 6% 70px;
+    display:grid;
+    grid-template-columns:340px 1fr;
+    gap:60px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .plaque{
+    background:var(--ink);
+    color:var(--cream);
+    padding:34px 28px;
+    border:3px solid var(--turmeric);
+    position:relative;
+  }
+  .plaque::before{
+    content:'';
+    position:absolute; inset:8px;
+    border:1px solid rgba(224,165,44,.4);
+    pointer-events:none;
+  }
+  .plaque h3{
+    font-family:var(--display);
+    font-size:1.4rem;
+    color:var(--turmeric);
+    margin-bottom:18px;
+    letter-spacing:.5px;
+  }
+  .plaque ul li{
+    font-family:var(--mono);
+    font-size:.82rem;
+    padding:10px 0;
+    border-top:1px dashed rgba(243,232,210,.25);
+    line-height:1.5;
+  }
+  .plaque ul li:first-child{border-top:none;}
+  .plaque ul li b{color:var(--turmeric-light); display:block; font-size:.7rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:3px;}
+
+  .about-text h2{
+    font-family:var(--display);
+    font-size:clamp(2rem,4vw,2.8rem);
+    margin-bottom:20px;
+    color:var(--brick);
+  }
+  .about-text p{
+    font-size:1.02rem;
+    line-height:1.85;
+    color:#3a2f27;
+    margin-bottom:16px;
+    max-width:640px;
+  }
+
+  /* ---------- special banner ---------- */
+  .special{
+    background:var(--brick);
+    color:var(--cream);
+    padding:46px 6%;
+    text-align:center;
+  }
+  .special-inner{max-width:760px; margin:0 auto;}
+  .special h3{
+    font-family:var(--display);
+    font-size:clamp(1.6rem,4vw,2.3rem);
+    color:var(--turmeric-light);
+    margin-bottom:10px;
+  }
+  .special p{font-size:.98rem; line-height:1.7; color:var(--cream-2);}
+
+  /* ---------- menu ---------- */
+  .menu{
+    background:var(--charcoal);
+    color:var(--cream);
+    padding:90px 6% 100px;
+  }
+  .section-head{text-align:center; max-width:640px; margin:0 auto 50px;}
+  .section-head .eyebrow{color:var(--turmeric-light);}
+  .section-head h2{
+    font-family:var(--display);
+    font-size:clamp(2.2rem,5vw,3.4rem);
+    color:var(--cream);
+  }
+  .section-head p{color:#B7A88F; margin-top:12px; font-size:.95rem;}
+
+  .menu-tabs{
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+    max-width:1000px; margin:0 auto 46px;
+  }
+  .menu-tabs button{
+    font-family:var(--mono);
+    font-size:.75rem;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    background:transparent;
+    border:1px solid rgba(224,165,44,.4);
+    color:var(--cream-2);
+    padding:9px 16px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .menu-tabs button.active{background:var(--turmeric); color:var(--ink); border-color:var(--turmeric); font-weight:700;}
+  .menu-tabs button:hover{border-color:var(--turmeric);}
+
+  .menu-panel{
+    display:none;
+    max-width:920px; margin:0 auto;
+    grid-template-columns:repeat(2,1fr);
+    gap:0 50px;
+  }
+  .menu-panel.active{display:grid;}
+  .menu-sub{
+    grid-column:1/-1;
+    font-family:var(--mono);
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:.72rem;
+    color:var(--turmeric-light);
+    margin:22px 0 8px;
+    padding-top:16px;
+    border-top:1px solid rgba(224,165,44,.25);
+  }
+  .menu-sub:first-child{margin-top:0; padding-top:0; border-top:none;}
+  .menu-item{
+    display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+    padding:9px 0;
+    border-bottom:1px dotted rgba(243,232,210,.18);
+  }
+  .menu-item .name{font-size:.92rem; color:var(--cream);}
+  .menu-item .name small{display:block; font-size:.72rem; color:#9C8B71; margin-top:2px; font-weight:400;}
+  .menu-item .price{
+    font-family:var(--mono); font-weight:700; color:var(--turmeric);
+    white-space:nowrap; font-size:.88rem; padding-left:10px;
+  }
+  .menu-note{
+    text-align:center; margin-top:50px;
+    font-family:var(--mono); font-size:.78rem;
+    color:#8B7A63;
+  }
+
+  /* ---------- reviews (torn receipt cards) ---------- */
+  .reviews{
+    background:var(--cream-2);
+    padding:90px 6% 100px;
+  }
+  .review-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:34px;
+    max-width:980px; margin:0 auto;
+  }
+  .receipt{
+    background:var(--cream);
+    padding:28px 26px 36px;
+    box-shadow:0 10px 24px rgba(0,0,0,.08);
+    clip-path:polygon(
+      0% 0%,100% 0%,100% 92%,
+      95% 100%,90% 92%,85% 100%,80% 92%,75% 100%,70% 92%,
+      65% 100%,60% 92%,55% 100%,50% 92%,45% 100%,40% 92%,
+      35% 100%,30% 92%,25% 100%,20% 92%,15% 100%,10% 92%,5% 100%,0% 92%
+    );
+  }
+  .receipt .stars{color:var(--turmeric); font-size:.95rem; margin-bottom:12px; letter-spacing:2px;}
+  .receipt p.quote{font-family:var(--mono); font-size:.86rem; line-height:1.7; color:#3a2f27;}
+  .receipt .who{
+    margin-top:16px; font-size:.78rem; text-transform:uppercase; letter-spacing:1px;
+    color:var(--brick); font-weight:700;
+  }
+  .reviews-foot{
+    text-align:center; margin-top:40px; font-size:.82rem; color:var(--ash); font-family:var(--mono);
+  }
+
+  /* ---------- location ---------- */
+  .location{
+    background:var(--cream);
+    padding:90px 6% 60px;
+    display:grid; grid-template-columns:1fr 1fr; gap:50px;
+    max-width:1180px; margin:0 auto;
+  }
+  .ticket{
+    font-family:var(--mono);
+    background:var(--ink);
+    color:var(--cream);
+    padding:30px 28px;
+  }
+  .ticket h3{font-family:var(--display); color:var(--turmeric); font-size:1.5rem; margin-bottom:20px; letter-spacing:.5px;}
+  .ticket-row{display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-top:1px dashed rgba(243,232,210,.2); font-size:.84rem;}
+  .ticket-row:first-of-type{border-top:none;}
+  .ticket-row span:first-child{color:#B7A88F;}
+  .ticket-row a{color:var(--turmeric-light); font-weight:700;}
+  .map-wrap{border:3px solid var(--ink); min-height:340px; overflow:hidden;}
+  .map-wrap iframe{width:100%; height:100%; min-height:340px; border:0;}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--brick-dark);
+    color:var(--cream-2);
+    padding:46px 6% 30px;
+    text-align:center;
+  }
+  footer .brand{color:var(--cream); margin-bottom:10px; font-size:1.3rem;}
+  footer .f-links{display:flex; gap:22px; justify-content:center; margin:16px 0; flex-wrap:wrap;}
+  footer .f-links a{font-size:.82rem; text-transform:uppercase; letter-spacing:.5px; font-weight:600;}
+  footer .disclaimer{font-size:.72rem; color:#C9A98F; max-width:600px; margin:18px auto 6px; line-height:1.6;}
+  footer .copy{font-size:.72rem; color:#C9A98F; margin-top:14px; font-family:var(--mono);}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .smoke span, .ticker-track{animation:none !important;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:880px){
+    nav.links, .topbar .call-now{display:none;}
+    .hamburger{display:flex;}
+    .about, .location{grid-template-columns:1fr;}
+    .menu-panel{grid-template-columns:1fr;}
+    .review-grid{grid-template-columns:1fr;}
+  }
+  nav.links.mobile-open{
+    display:flex; flex-direction:column;
+    position:absolute; top:100%; left:0; right:0;
+    background:var(--charcoal-2);
+    padding:20px 6%; gap:16px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="brand">RIZWAN <span>PAKWAN</span></div>
+  <nav class="links" id="navLinks">
+    <a href="#about">Hamari Kahani</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#location">Location</a>
+  </nav>
+  <a href="tel:+922134491792" class="call-now">📞 021-34491792</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu kholain">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="smoke" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Malir Cantonment · Karachi</p>
+    <h1>RIZWAN<span class="accent">PAKWAN</span></h1>
+    <p class="tagline">Sheermal House &amp; Bar-B-Q Restaurant</p>
+    <p class="hero-desc">Malir Cantt ke purane aur sab se bharose-mand pakwan centres mein se ek — jahan tandoor ki khushboo aur garam-garam biryani ka zaiqa barso se logon ko khench raha hai.</p>
+    <div class="badge-row">
+      <div class="rating-badge"><strong>4.8★</strong> · 5000+ foodpanda reviews</div>
+      <div class="cta-row">
+        <a href="tel:+922134491792" class="btn btn-brick">📞 Abhi Order Karein</a>
+        <a href="https://maps.app.goo.gl/9JQ4gESUuMUxwRmx8" target="_blank" rel="noopener" class="btn btn-outline">📍 Google Maps Par Dekhein</a>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">CHICKEN BIRYANI &nbsp;•&nbsp; SEEKH KABAB &nbsp;•&nbsp; CHICKEN KARAHI &nbsp;•&nbsp; ROGHNI NAAN &nbsp;•&nbsp; HALWA PURI &nbsp;•&nbsp; BEHARI KABAB &nbsp;•&nbsp; NUT FALOODA &nbsp;•&nbsp; CHICKEN BIRYANI &nbsp;•&nbsp; SEEKH KABAB &nbsp;•&nbsp; CHICKEN KARAHI &nbsp;•&nbsp; ROGHNI NAAN &nbsp;•&nbsp; HALWA PURI &nbsp;•&nbsp; BEHARI KABAB &nbsp;•&nbsp; NUT FALOODA &nbsp;•&nbsp;</div>
+  </div>
+</section>
+
+<div class="shutter"></div>
+
+<section class="about" id="about">
+  <div class="plaque reveal">
+    <h3>Dukaan Ka Pata</h3>
+    <ul>
+      <li><b>Cuisine</b>Pakistani · Chinese · Fast Food</li>
+      <li><b>Khaas Baat</b>Family Dining Hall + Gents Outdoor Seating</li>
+      <li><b>Sunday Special</b>Subah Garma Garam Halwa Puri Nashta</li>
+      <li><b>Maahaul</b>Air-conditioned, family-friendly, Cantt ke army officers aur soldiers ka pasandeeda thikana</li>
+    </ul>
+  </div>
+  <div class="about-text reveal">
+    <h2>Hamari Kahani</h2>
+    <p>Ek chhoti si dukaan, mehdood baithak, aur ek hi maqsad se shuru hua — Rizwan Pakwan aaj Malir Cantonment ke sab se purane aur sab se mashhoor "pakwan centres" mein shumar hota hai.</p>
+    <p>Saal dar saal, isi mehnat aur isi ek zaiqe ke saath kaam jaari hai — chahe degi biryani ho, sigri par lagta seekh kabab ho, ya phir Sunday ki subah ka taaza halwa-puri nashta — har plate mein wohi purana, ghar jaisa swaad milta hai.</p>
+    <p>Roz subah Sunday ko halwa-poori se shuru hone wala silsila, raat gaye tak chalne wali BBQ ki sigri tak — yahan har waqt kuch na kuch tayyar mil jaata hai, dine-in ho ya ghar baithay order.</p>
+  </div>
+</section>
+
+<section class="special">
+  <div class="special-inner reveal">
+    <h3>Har Itwar — Subah Garma Garam Halwa Puri</h3>
+    <p>Weekend ki subah halwa, puri, aaloo tarkari aur lassi ke saath shuru karein. Ramazan mein iftaar ka intezam bhi hota hai — taaza waqt aur tafseelaat ke liye restaurant se rabta zaroor karein.</p>
+  </div>
+</section>
+
+<div class="shutter"></div>
+
+<section class="menu" id="menu">
+  <div class="section-head reveal">
+    <p class="eyebrow">HAMARA MENU</p>
+    <h2>Sigri Se Dastarkhwan Tak</h2>
+    <p>Rates Rizwan Pakwan ke apne rate-card se liye gaye hain. Half/Full aur Single/Double dono rates diye gaye hain jahan applicable hon.</p>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="active" data-cat="biryani">Biryani, Pulao &amp; Qorma</button>
+    <button data-cat="karahi">Karahi &amp; Handi</button>
+    <button data-cat="bbq">BBQ &amp; Tandoor</button>
+    <button data-cat="fastfood">Burgers, Broast &amp; Sandwich</button>
+    <button data-cat="chinese">Chinese &amp; Rolls</button>
+    <button data-cat="nashta">Nashta</button>
+    <button data-cat="drinks">Juice, Shakes &amp; Ice Cream</button>
+    <button data-cat="dessert">Cold Drinks &amp; Dessert</button>
+  </div>
+
+  <div class="menu-panel active" data-cat="biryani">
+    <p class="menu-sub">Rice Dishes</p>
+    <div class="menu-item"><span class="name">Chicken Biryani</span><span class="price">Rs 310</span></div>
+    <div class="menu-item"><span class="name">Chicken Biryani <small>Double Piece</small></span><span class="price">Rs 430</span></div>
+    <div class="menu-item"><span class="name">Chicken Biryani <small>1 Kg</small></span><span class="price">Rs 1000</span></div>
+    <div class="menu-item"><span class="name">Plain Biryani</span><span class="price">Rs 220</span></div>
+    <div class="menu-item"><span class="name">Beef Pulao</span><span class="price">Rs 390</span></div>
+    <div class="menu-item"><span class="name">Beef Pulao <small>Double Piece</small></span><span class="price">Rs 490</span></div>
+    <div class="menu-item"><span class="name">Beef Pulao <small>Double Plate</small></span><span class="price">Rs 700</span></div>
+    <div class="menu-item"><span class="name">Hyderabadi Pulao <small>Single</small></span><span class="price">Rs 300</span></div>
+    <div class="menu-item"><span class="name">Hyderabadi Pulao <small>Double</small></span><span class="price">Rs 600</span></div>
+    <p class="menu-sub">Qorma &amp; Curry</p>
+    <div class="menu-item"><span class="name">Chicken Qorma</span><span class="price">Rs 350</span></div>
+    <div class="menu-item"><span class="name">Chicken Qorma <small>Double Piece</small></span><span class="price">Rs 450</span></div>
+    <div class="menu-item"><span class="name">Chicken Qorma <small>Double Plate</small></span><span class="price">Rs 600</span></div>
+    <div class="menu-item"><span class="name">Murgh Chana</span><span class="price">Rs 350</span></div>
+    <div class="menu-item"><span class="name">Qeema</span><span class="price">Rs 330</span></div>
+    <div class="menu-item"><span class="name">Nehari</span><span class="price">Rs 350</span></div>
+    <div class="menu-item"><span class="name">Sabzi</span><span class="price">Rs 180</span></div>
+    <div class="menu-item"><span class="name">Daal</span><span class="price">Rs 180</span></div>
+  </div>
+
+  <div class="menu-panel" data-cat="karahi">
+    <p class="menu-sub">Karahi <small style="text-transform:none;">(Half / Full)</small></p>
+    <div class="menu-item"><span class="name">Chicken Karahi</span><span class="price">900 / 1800</span></div>
+    <div class="menu-item"><span class="name">Chicken White Karahi</span><span class="price">950 / 1900</span></div>
+    <div class="menu-item"><span class="name">Chicken Green Karahi</span><span class="price">950 / 1900</span></div>
+    <div class="menu-item"><span class="name">Chicken Makhni Karahi</span><span class="price">950 / 1900</span></div>
+    <div class="menu-item"><span class="name">Mutton Karahi</span><span class="price">1500 / 3000</span></div>
+    <div class="menu-item"><span class="name">Mutton White Karahi</span><span class="price">1550 / 3100</span></div>
+    <div class="menu-item"><span class="name">Mutton Green Karahi</span><span class="price">1550 / 3100</span></div>
+    <p class="menu-sub">Handi <small style="text-transform:none;">(Half / Full)</small></p>
+    <div class="menu-item"><span class="name">Chicken Handi</span><span class="price">1050 / 2100</span></div>
+    <div class="menu-item"><span class="name">Chicken Makhni Handi</span><span class="price">1100 / 2200</span></div>
+    <div class="menu-item"><span class="name">Chicken B.B.Q Handi</span><span class="price">1100 / 2200</span></div>
+    <div class="menu-item"><span class="name">Chicken White Handi</span><span class="price">1100 / 2200</span></div>
+    <div class="menu-item"><span class="name">Chicken Paneer Reshmi Handi</span><span class="price">1100 / 2200</span></div>
+    <p class="menu-sub">Additives</p>
+    <div class="menu-item"><span class="name">Raita</span><span class="price">Rs 90</span></div>
+    <div class="menu-item"><span class="name">Salad</span><span class="price">Rs 90</span></div>
+  </div>
+
+  <div class="menu-panel" data-cat="bbq">
+    <p class="menu-sub">Bar-B-Q</p>
+    <div class="menu-item"><span class="name">Chicken Boti</span><span class="price">Rs 450</span></div>
+    <div class="menu-item"><span class="name">Golla Kabab <small>4 pcs</small></span><span class="price">Rs 320</span></div>
+    <div class="menu-item"><span class="name">Chicken Bihari Boti <small>B/L</small></span><span class="price">Rs 470</span></div>
+    <div class="menu-item"><span class="name">Seekh Boti</span><span class="price">Rs 390</span></div>
+    <div class="menu-item"><span class="name">Chicken Malai Boti</span><span class="price">Rs 490</span></div>
+    <div class="menu-item"><span class="name">Chicken Tikka Leg</span><span class="price">Rs 400</span></div>
+    <div class="menu-item"><span class="name">Chicken Tikka Chest</span><span class="price">Rs 400</span></div>
+    <div class="menu-item"><span class="name">Malai Tikka Leg</span><span class="price">Rs 420</span></div>
+    <div class="menu-item"><span class="name">Malai Tikka Chest</span><span class="price">Rs 460</span></div>
+    <div class="menu-item"><span class="name">Bihari Tikka</span><span class="price">Rs 450</span></div>
+    <div class="menu-item"><span class="name">Bihari Kabab</span><span class="price">Rs 420</span></div>
+    <div class="menu-item"><span class="name">Chicken Reshmi Kabab</span><span class="price">Rs 270</span></div>
+    <div class="menu-item"><span class="name">Seekh Kabab</span><span class="price">Rs 270</span></div>
+    <div class="menu-item"><span class="name">B.B.Q Platter</span><span class="price">Rs 1600</span></div>
+    <div class="menu-item"><span class="name">Beef Bihari Boti</span><span class="price">Rs 420</span></div>
+    <div class="menu-item"><span class="name">Chandan Kabab</span><span class="price">Rs 320</span></div>
+    <div class="menu-item"><span class="name">Fried Fish <small>1 Kg</small></span><span class="price">Rs 1800</span></div>
+    <div class="menu-item"><span class="name">Fried Fish <small>½ Kg</small></span><span class="price">Rs 900</span></div>
+    <div class="menu-item"><span class="name">Chapli Kabab <small>Small</small></span><span class="price">Rs 160</span></div>
+    <div class="menu-item"><span class="name">Chapli Kabab <small>Large</small></span><span class="price">Rs 200</span></div>
+    <p class="menu-sub">Tandoor</p>
+    <div class="menu-item"><span class="name">Plain Naan</span><span class="price">Rs 30</span></div>
+    <div class="menu-item"><span class="name">Lahori Naan</span><span class="price">Rs 30</span></div>
+    <div class="menu-item"><span class="name">Lal Roti</span><span class="price">Rs 40</span></div>
+    <div class="menu-item"><span class="name">Chapati</span><span class="price">Rs 25</span></div>
+    <div class="menu-item"><span class="name">Milky Naan</span><span class="price">Rs 45</span></div>
+    <div class="menu-item"><span class="name">Roghani Naan</span><span class="price">Rs 60</span></div>
+    <div class="menu-item"><span class="name">Taftaan</span><span class="price">Rs 80</span></div>
+    <div class="menu-item"><span class="name">Sheermaal</span><span class="price">Rs 80</span></div>
+    <div class="menu-item"><span class="name">Puri Paratha</span><span class="price">Rs 80</span></div>
+    <div class="menu-item"><span class="name">Garlic Naan</span><span class="price">Rs 50</span></div>
+  </div>
+
+  <div class="menu-panel" data-cat="fastfood">
+    <p class="menu-sub">Burgers</p>
+    <div class="menu-item"><span class="name">Chicken Burger</span><span class="price">Rs 320</span></div>
+    <div class="menu-item"><span class="name">Chicken Cheese Burger</span><span class="price">Rs 380</span></div>
+    <div class="menu-item"><span class="name">Chicken Zinger Burger</span><span class="price">Rs 450</span></div>
+    <div class="menu-item"><span class="name">Chicken Zinger Cheese Burger</span><span class="price">Rs 530</span></div>
+    <div class="menu-item"><span class="name">Chicken Mega Zinger</span><span class="price">Rs 630</span></div>
+    <div class="menu-item"><span class="name">Chicken Zinger Mega Cheese Burger</span><span class="price">Rs 680</span></div>
+    <p class="menu-sub">Broast</p>
+    <div class="menu-item"><span class="name">Chicken Crispy Broast <small>Leg</small></span><span class="price">Rs 460</span></div>
+    <div class="menu-item"><span class="name">Chicken Crispy Broast <small>Chest</small></span><span class="price">Rs 520</span></div>
+    <div class="menu-item"><span class="name">B.B.Q Broast</span><span class="price">Rs 540</span></div>
+    <div class="menu-item"><span class="name">Cheese Broast</span><span class="price">Rs 590</span></div>
+    <p class="menu-sub">Sandwich</p>
+    <div class="menu-item"><span class="name">Chicken Sandwich</span><span class="price">Rs 340</span></div>
+    <div class="menu-item"><span class="name">Chicken B.B.Q Sandwich</span><span class="price">Rs 360</span></div>
+    <div class="menu-item"><span class="name">Chicken Club Sandwich</span><span class="price">Rs 360</span></div>
+    <div class="menu-item"><span class="name">Chicken Zinger Sandwich</span><span class="price">Rs 380</span></div>
+    <div class="menu-item"><span class="name">Chicken Cheese Zinger Sandwich</span><span class="price">Rs 460</span></div>
+    <div class="menu-item"><span class="name">Chicken Cheese Sandwich</span><span class="price">Rs 410</span></div>
+    <p class="menu-sub">Starters &amp; Soup</p>
+    <div class="menu-item"><span class="name">Russian Salad</span><span class="price">Rs 300</span></div>
+    <div class="menu-item"><span class="name">Fries</span><span class="price">Rs 150</span></div>
+    <div class="menu-item"><span class="name">Chicken Corn Soup</span><span class="price">Rs 150</span></div>
+    <div class="menu-item"><span class="name">Hot &amp; Sour Soup</span><span class="price">Rs 180</span></div>
+  </div>
+
+  <div class="menu-panel" data-cat="chinese">
+    <p class="menu-sub">Chinese <small style="text-transform:none;">(with Rice)</small></p>
+    <div class="menu-item"><span class="name">Sweet &amp; Sour Chicken</span><span class="price">Rs 570</span></div>
+    <div class="menu-item"><span class="name">Chicken Chilli Dry</span><span class="price">Rs 570</span></div>
+    <div class="menu-item"><span class="name">Chicken Manchurian</span><span class="price">Rs 570</span></div>
+    <div class="menu-item"><span class="name">Chicken Shashlik</span><span class="price">Rs 570</span></div>
+    <div class="menu-item"><span class="name">Chicken Chilli Veg</span><span class="price">Rs 570</span></div>
+    <div class="menu-item"><span class="name">Chicken Chowmein</span><span class="price">Rs 580</span></div>
+    <div class="menu-item"><span class="name">Vegetable Chowmein</span><span class="price">Rs 450</span></div>
+    <div class="menu-item"><span class="name">Chicken Rice</span><span class="price">Rs 400</span></div>
+    <div class="menu-item"><span class="name">Vegetable Rice</span><span class="price">Rs 350</span></div>
+    <div class="menu-item"><span class="name">Egg Rice</span><span class="price">Rs 400</span></div>
+    <p class="menu-sub">Rolls</p>
+    <div class="menu-item"><span class="name">Chicken Boti Roll</span><span class="price">Rs 200</span></div>
+    <div class="menu-item"><span class="name">Chicken Kabab Roll</span><span class="price">Rs 240</span></div>
+    <div class="menu-item"><span class="name">Chicken Mayo Roll</span><span class="price">Rs 240</span></div>
+    <div class="menu-item"><span class="name">Chicken Chatni Roll</span><span class="price">Rs 200</span></div>
+    <div class="menu-item"><span class="name">Garlic Mayo Roll</span><span class="price">Rs 240</span></div>
+    <div class="menu-item"><span class="name">Rizwan Special Zinger Roll</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Chicken Reshmi Roll</span><span class="price">Rs 240</span></div>
+    <div class="menu-item"><span class="name">Chicken Malai Roll</span><span class="price">Rs 270</span></div>
+    <div class="menu-item"><span class="name">Zinger Mayo Roll</span><span class="price">Rs 240</span></div>
+  </div>
+
+  <div class="menu-panel" data-cat="nashta">
+    <p class="menu-sub">Subah Ka Nashta</p>
+    <div class="menu-item"><span class="name">Egg Omelette</span><span class="price">Rs 60</span></div>
+    <div class="menu-item"><span class="name">Chicken Cheese Paratha</span><span class="price">Rs 350</span></div>
+    <div class="menu-item"><span class="name">Aloo Cheese Paratha</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Lacha Paratha</span><span class="price">Rs 60</span></div>
+    <div class="menu-item"><span class="name">Chicken Paratha</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Keema Paratha</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Aloo Paratha</span><span class="price">Rs 150</span></div>
+    <div class="menu-item"><span class="name">Puri</span><span class="price">Rs 60</span></div>
+    <div class="menu-item"><span class="name">Chanay</span><span class="price">Rs 150</span></div>
+    <div class="menu-item"><span class="name">Doodh Pati</span><span class="price">Rs 90</span></div>
+    <div class="menu-item"><span class="name">Halwa <small>Full</small></span><span class="price">Rs 150</span></div>
+    <div class="menu-item"><span class="name">Halwa <small>Half</small></span><span class="price">Rs 80</span></div>
+  </div>
+
+  <div class="menu-panel" data-cat="drinks">
+    <p class="menu-sub">Fresh Juice</p>
+    <div class="menu-item"><span class="name">Keno Juice</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Malta Juice</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Metha Juice</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Grapefruit Juice</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Gajjar (Carrot) Juice</span><span class="price">Rs 150</span></div>
+    <div class="menu-item"><span class="name">Arow Juice</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Anar (Pomegranate) Juice</span><span class="price">Rs 350</span></div>
+    <div class="menu-item"><span class="name">Falsa Juice</span><span class="price">Rs 200</span></div>
+    <div class="menu-item"><span class="name">Mosami Juice</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Apple Juice</span><span class="price">Rs 270</span></div>
+    <div class="menu-item"><span class="name">Angoor (Grape) Juice</span><span class="price">Rs 250</span></div>
+    <div class="menu-item"><span class="name">Mix Fruit Juice</span><span class="price">Rs 300</span></div>
+    <p class="menu-sub">Shakes</p>
+    <div class="menu-item"><span class="name">Kit Kat Shake</span><span class="price">Rs 340</span></div>
+    <div class="menu-item"><span class="name">Vario Shake</span><span class="price">Rs 300</span></div>
+    <div class="menu-item"><span class="name">Pina Colada</span><span class="price">Rs 300</span></div>
+    <div class="menu-item"><span class="name">Limca Shake</span><span class="price">Rs 150</span></div>
+    <div class="menu-item"><span class="name">Pista / Strawberry / Cheeko / Pineapple / Chocolate / Khajoor / Badaam / Mango Shake <small>har ek</small></span><span class="price">Rs 270</span></div>
+    <div class="menu-item"><span class="name">Banana Shake</span><span class="price">Rs 180</span></div>
+    <p class="menu-sub">Ice Cream <small style="text-transform:none;">(Single / Double)</small></p>
+    <div class="menu-item"><span class="name">Peshawari / Pineapple / Strawberry / Chocolate / Pista / Mango / Crunch / Tutti Fruity / King Kulfa <small>har ek</small></span><span class="price">100 / 200</span></div>
+    <div class="menu-item"><span class="name">Ice Cream <small>½ Litre</small></span><span class="price">Rs 500</span></div>
+    <div class="menu-item"><span class="name">Ice Cream <small>1 Litre</small></span><span class="price">Rs 1000</span></div>
+  </div>
+
+  <div class="menu-panel" data-cat="dessert">
+    <p class="menu-sub">Cold Drinks</p>
+    <div class="menu-item"><span class="name">Regular Cold Drink <small>350 ml</small></span><span class="price">Rs 60</span></div>
+    <div class="menu-item"><span class="name">Cold Drink Can</span><span class="price">Rs 120</span></div>
+    <div class="menu-item"><span class="name">String</span><span class="price">Rs 70</span></div>
+    <div class="menu-item"><span class="name">String <small>350 ml</small></span><span class="price">Rs 90</span></div>
+    <div class="menu-item"><span class="name">String <small>500 ml</small></span><span class="price">Rs 120</span></div>
+    <div class="menu-item"><span class="name">Cold Drink <small>500 ml</small></span><span class="price">Rs 100</span></div>
+    <div class="menu-item"><span class="name">Cold Drink <small>1 Litre</small></span><span class="price">Rs 140</span></div>
+    <div class="menu-item"><span class="name">Cold Drink <small>1.5 Litre</small></span><span class="price">Rs 210</span></div>
+    <div class="menu-item"><span class="name">Jumbo</span><span class="price">Rs 260</span></div>
+    <div class="menu-item"><span class="name">Mineral Water <small>Small</small></span><span class="price">Rs 60</span></div>
+    <div class="menu-item"><span class="name">Mineral Water <small>Large</small></span><span class="price">Rs 110</span></div>
+    <div class="menu-item"><span class="name">Slice Juice</span><span class="price">Rs 60</span></div>
+    <p class="menu-sub">Dessert &amp; Bar</p>
+    <div class="menu-item"><span class="name">Zarda VIP</span><span class="price">Rs 200</span></div>
+    <div class="menu-item"><span class="name">Crunch Kulfi</span><span class="price">Rs 100</span></div>
+    <div class="menu-item"><span class="name">Special Falooda</span><span class="price">Rs 270</span></div>
+  </div>
+
+  <p class="menu-note">★ Yeh rates Rizwan Pakwan ke rate-card par mabni hain — waqt ke saath tabdeel ho sakte hain, taaza rate order se pehle confirm kar lein.</p>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="section-head reveal">
+    <p class="eyebrow">LOG KYA KEHTE HAIN</p>
+    <h2 style="color:var(--brick);">Customer Ki Zabaani</h2>
+  </div>
+  <div class="review-grid">
+    <div class="receipt reveal">
+      <div class="stars">★★★★★</div>
+      <p class="quote">"Biryani ka zaiqa bilkul authentic hai — family ke saath baar baar aana banta hai."</p>
+      <div class="who">— Cantt Resident</div>
+    </div>
+    <div class="receipt reveal">
+      <div class="stars">★★★★★</div>
+      <p class="quote">"BBQ aur seekh kabab taaza aur garam milte hain, quantity bhi achi hoti hai."</p>
+      <div class="who">— Regular Customer</div>
+    </div>
+    <div class="receipt reveal">
+      <div class="stars">★★★★☆</div>
+      <p class="quote">"Itwar ka halwa-puri nashta is area ke best mein se hai — line lagti hai phir bhi sab order mil jaata hai."</p>
+      <div class="who">— Local Foodie</div>
+    </div>
+    <div class="receipt reveal">
+      <div class="stars">★★★★☆</div>
+      <p class="quote">"Karahi aur naan ka combo kabhi disappoint nahi karta, staff bhi madadgar hota hai."</p>
+      <div class="who">— Family Diner</div>
+    </div>
+  </div>
+  <p class="reviews-foot">Yeh comments Google &amp; foodpanda par mile customer feedback ke aam rujhanon (common themes) ki bunyad par likhe gaye hain.</p>
+</section>
+
+<div class="shutter"></div>
+
+<section class="location" id="location">
+  <div class="ticket reveal">
+    <h3>Hamen Kahan Dhoondein</h3>
+    <div class="ticket-row"><span>Address</span><span>Shop # 3-4, X-20, Opp. Imam Bargah, Fauji Road, Malir Cantonment, Karachi 75160</span></div>
+    <div class="ticket-row"><span>Phone</span><a href="tel:+922134491792">021-34491792</a></div>
+    <div class="ticket-row"><span>WhatsApp</span><a href="https://wa.me/923003588783" target="_blank" rel="noopener">0300-3588783</a></div>
+    <div class="ticket-row"><span>Hours</span><span>Har roz — 12:00 PM se 11:30 PM tak</span></div>
+    <div class="ticket-row"><span>Seating</span><span>Family Hall (AC) + Gents Outdoor</span></div>
+    <a href="https://maps.app.goo.gl/9JQ4gESUuMUxwRmx8" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:18px; display:inline-block;">📍 Directions Lein</a>
+  </div>
+  <div class="map-wrap reveal">
+    <iframe loading="lazy" src="https://www.google.com/maps?q=Rizwan+Pakwan+Malir+Cantt+Karachi&output=embed" allowfullscreen></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">RIZWAN <span style="color:var(--turmeric);">PAKWAN</span></div>
+  <p style="font-size:.85rem;">Sheermal House &amp; Bar-B-Q Restaurant — Malir Cantt, Karachi</p>
+  <div class="f-links">
+    <a href="tel:+922134491792">Call</a>
+    <a href="https://wa.me/923003588783" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.facebook.com/rizwanpakwanmalircantt/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://maps.app.goo.gl/9JQ4gESUuMUxwRmx8" target="_blank" rel="noopener">Maps</a>
+  </div>
+  <p class="disclaimer">Yeh website Google Maps listing aur public reviews / delivery-app data ki bunyad par taiyaar ki gayi hai. Menu, rates aur waqt tabdeel ho sakte hain — taaza maloomat ke liye restaurant se rabta karein.</p>
+  <p class="copy">© <span id="year"></span> Rizwan Pakwan. Made with ❤️ for Malir Cantt.</p>
+</footer>
+
+<script>
+  // topbar solid-on-scroll
+  const topbar = document.getElementById('topbar');
+  window.addEventListener('scroll', () => {
+    topbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('mobile-open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('mobile-open')));
+
+  // menu tabs
+  const tabButtons = document.querySelectorAll('.menu-tabs button');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.menu-panel[data-cat="${btn.dataset.cat}"]`).classList.add('active');
+    });
+  });
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => obs.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
